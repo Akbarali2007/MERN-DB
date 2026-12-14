@@ -20,7 +20,18 @@ function getCookieOptions() {
     httpOnly: true,
     secure: isProduction,
     sameSite: isProduction ? "none" : "strict",
+    path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000,
+  };
+}
+
+function getClearCookieOptions() {
+  const isProduction = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "strict",
+    path: "/",
   };
 }
 
@@ -35,12 +46,7 @@ function attachAuthCookie(res, user) {
 }
 
 function clearAuthCookie(res) {
-  const isProduction = process.env.NODE_ENV === "production";
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? "none" : "strict",
-  });
+  res.clearCookie("token", getClearCookieOptions());
 }
 
 // ==================== 1. SIGNUP CONTROLLER (Saved in PendingSignup until OTP verified) ====================
